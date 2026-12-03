@@ -2,7 +2,7 @@
  * SVVK Heritage Portal - World-Class Motion, Interactive Search, Functional Forms & CMS Hydration
  */
 
-const CMS_STORAGE_KEY = 'svvk_cms_content_v1';
+const CMS_STORAGE_KEY = 'svvk_cms_content_v2';
 const ENQUIRIES_STORAGE_KEY = 'svvk_enquiries_v1';
 const slideshowTimers = new WeakMap();
 let latestCmsData = null;
@@ -12,13 +12,13 @@ const DIRECTORY_PAGES = [
   { title: 'About Us & School Ideals', subtitle: 'Vision, Aim, Mission, Objectives & Management Messages', url: 'about.html', icon: 'fa-landmark', category: 'Page' },
   { title: 'Infrastructure & Campus Facilities', subtitle: 'Classrooms, Science & Math Labs, Library, Yoga & Safety Certificates', url: 'infrastructure.html', icon: 'fa-building-columns', category: 'Page' },
   { title: 'Faculty & Staff Directory (36 Members)', subtitle: 'Searchable directory of Principal, TGT, PRT, NTT, PET & Physician', url: 'staff.html', icon: 'fa-chalkboard-user', category: 'Page' },
-  { title: 'Student Strength & Demographics (588)', subtitle: 'Class-wise enrollment breakdown from Bal Vatika to Class 10', url: 'students.html', icon: 'fa-users', category: 'Page' },
+  { title: 'Student Strength & Demographics (572)', subtitle: 'Class-wise enrollment breakdown from Bal Vatika to Class 10 & Student Council', url: 'students.html', icon: 'fa-users', category: 'Page' },
   { title: 'Photo Gallery & Campus Life', subtitle: 'Filterable campus memories with full-screen keyboard lightbox', url: 'gallery.html', icon: 'fa-images', category: 'Page' },
   { title: 'News, Circulars & Academic Calendar', subtitle: 'Latest announcements, 2027–28 Admissions & CBSE milestones', url: 'events.html', icon: 'fa-bullhorn', category: 'Page' },
   { title: 'CBSE Mandatory Public Disclosure', subtitle: 'Appendix IX General Info, 10 Statutory PDFs & 7-Year Board Results', url: 'disclosure.html', icon: 'fa-file-shield', category: 'Page' },
   { title: 'CBSE Affiliation Status (830680)', subtitle: 'Affiliation No. 830680, School Code 45776 & Trust Records', url: 'affiliation.html', icon: 'fa-certificate', category: 'Page' },
   { title: 'Contact Us & Campus Map', subtitle: 'Helpline 8050209870, Landline 08027931778, Visiting Hours & Map', url: 'contact.html', icon: 'fa-location-dot', category: 'Page' },
-  { title: 'Exact School Location (Google Maps)', subtitle: 'Open or share SVVK Hoskote exact pin on Google Maps', url: 'https://maps.app.goo.gl/kk7MsKMNNrvvaXso6', icon: 'fa-map-pin', category: 'Location', external: true },
+  { title: 'Exact School Location (Google Maps)', subtitle: 'Open or share Sri Vivekananda Vidya Kendra CBSE, Hoskote pin on Google Maps', url: 'https://maps.app.goo.gl/kk7MsKMNNrvvaXso6', icon: 'fa-map-pin', category: 'Location', external: true },
   { title: 'Online Admission Enquiry Form (2027–28)', subtitle: 'Apply for Bal Vatika (Pre-KG/LKG/UKG) to Class 10', url: 'index.html#admission', icon: 'fa-graduation-cap', category: 'Action' },
   { title: 'Fee Structure 2026–27 (Official PDF)', subtitle: 'View or download annual fee structure document', url: 'https://vivekedu.org/documents/fee-structur-2026.pdf', icon: 'fa-file-pdf', category: 'Document', external: true },
   { title: 'Academic Calendar 2026–27 (Official PDF)', subtitle: 'Term schedules, holidays and assessment dates', url: 'https://vivekedu.org/documents/Academic-calender-2026-27.pdf', icon: 'fa-calendar-days', category: 'Document', external: true },
@@ -1147,7 +1147,14 @@ async function hydrateCMS() {
     const path = el.getAttribute('data-cms');
     const val = path.split('.').reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : null), data);
     if (typeof val === 'string' || typeof val === 'number') {
-      el.textContent = String(val);
+      if (el.classList.contains('stat-counter')) {
+        const suffix = el.getAttribute('data-suffix') || '';
+        const numeric = parseInt(String(val).replace(/\D/g, ''), 10);
+        if (!Number.isNaN(numeric)) el.setAttribute('data-target', String(numeric));
+        el.textContent = `${val}${suffix}`;
+      } else {
+        el.textContent = String(val);
+      }
     }
   });
 
@@ -1171,7 +1178,7 @@ async function hydrateCMS() {
     });
     if (data.site.mapShareUrl) {
       const mapUrl = data.site.mapShareUrl;
-      const school = data.site.schoolName || 'Sri Vivekananda Vidya Kendra, Hoskote';
+      const school = data.site.schoolName || 'Sri Vivekananda Vidya Kendra CBSE, Hoskote';
       document.querySelectorAll('[data-cms-map-link]').forEach(a => {
         a.href = mapUrl;
         if (a.textContent.trim().startsWith('http')) a.textContent = mapUrl;
@@ -1236,7 +1243,7 @@ async function hydrateCMS() {
             </div>
           </div>
           <div class="lg:col-span-6 flex items-center justify-center pb-16 lg:pb-12">
-            <img src="${escapeAttr(slide.src)}" alt="${escapeAttr(slide.title || 'SVVK Head Boy')}" class="max-h-[300px] sm:max-h-[390px] lg:max-h-[460px] w-auto object-contain rounded-3xl shadow-2xl border-[6px] border-white ring-1 ring-stone-200/80 bg-white">
+            <img src="${escapeAttr(slide.src)}" alt="${escapeAttr(slide.title || 'SVVK Student Council')}" class="max-h-[300px] sm:max-h-[390px] lg:max-h-[460px] w-auto object-contain rounded-3xl shadow-2xl border-[6px] border-white ring-1 ring-stone-200/80 bg-white">
           </div>
         </div>
       </div>`;
@@ -1307,20 +1314,22 @@ async function hydrateCMS() {
 
     const overviewWrap = document.getElementById('cmsStudentsOverview');
     if (overviewWrap) {
-      const accentColors = ['text-brand-saffron', 'text-brand-maroon', 'text-amber-700', 'text-emerald-600'];
+      const accentColors = ['text-brand-saffron', 'text-[#cc0000]', 'text-brand-maroon', 'text-amber-700', 'text-emerald-600'];
       overviewWrap.innerHTML = `
         <div class="card-elevate bg-gradient-royal text-white p-6 rounded-3xl shadow-lg border border-amber-900">
           <div class="font-display text-4xl sm:text-5xl font-bold text-amber-300">${grandTotal}</div>
           <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-100 mt-1">Total Enrolled</p>
           <p class="text-[11px] text-amber-200/75 mt-0.5">Balavatika to Grade 10</p>
         </div>
-        ${stageTotals.map((st, idx) => `
+        ${stageTotals.map((st, idx) => {
+          const shortTitle = st.id === 'primary' ? st.name : st.name.replace(' Stage', '');
+          return `
           <div class="card-elevate bg-brand-cream p-6 rounded-3xl shadow-sm border border-amber-200">
             <div class="font-display text-4xl sm:text-5xl font-bold ${accentColors[idx % accentColors.length]}">${st.total}</div>
-            <p class="text-xs sm:text-sm font-bold text-stone-900 uppercase tracking-wider mt-1">${escapeHtml(st.name.replace(' Stage', ''))}</p>
+            <p class="text-xs sm:text-sm font-bold text-stone-900 uppercase tracking-wider mt-1">${escapeHtml(shortTitle)}</p>
             <p class="text-[11px] text-stone-500 mt-0.5">${escapeHtml(st.subtitle || '')}</p>
-          </div>
-        `).join('')}
+          </div>`;
+        }).join('')}
       `;
     }
 
@@ -1329,13 +1338,13 @@ async function hydrateCMS() {
 
     const barsWrap = document.getElementById('cmsStudentBars');
     if (barsWrap) {
-      const barColors = ['bg-brand-saffron', 'bg-brand-maroon', 'bg-brand-gold', 'bg-emerald-600'];
-      const textColors = ['text-brand-saffron', 'text-brand-maroon', 'text-amber-700', 'text-emerald-600'];
+      const barColors = ['bg-brand-saffron', 'bg-rose-600', 'bg-brand-maroon', 'bg-brand-gold', 'bg-emerald-600'];
+      const textColors = ['text-brand-saffron', 'text-[#cc0000]', 'text-brand-maroon', 'text-amber-700', 'text-emerald-600'];
       barsWrap.innerHTML = stageTotals.map((st, idx) => {
         const pct = grandTotal > 0 ? Math.round((st.total / grandTotal) * 100) : 0;
         return `
           <div class="bg-white p-4 rounded-2xl border border-amber-200/80 space-y-2">
-            <div class="flex justify-between font-bold"><span>${escapeHtml(st.name)}</span><span class="${textColors[idx % textColors.length]}">${st.total} (${pct}%)</span></div>
+            <div class="flex justify-between font-bold gap-1"><span>${escapeHtml(st.name)}</span><span class="${textColors[idx % textColors.length]} shrink-0">${st.total} (${pct}%)</span></div>
             <p class="text-[11px] text-stone-500">${escapeHtml(st.subtitle || '')}</p>
             <div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="bar-animate h-full ${barColors[idx % barColors.length]} rounded-full" style="width:${pct}%"></div></div>
           </div>
@@ -1347,15 +1356,16 @@ async function hydrateCMS() {
     if (stageFilterWrap) {
       stageFilterWrap.innerHTML = `
         <button type="button" data-wing="all" class="wing-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-brand-maroon text-white shadow-md transition">All Stages (${grandTotal})</button>
-        ${stageTotals.map(st => `
-          <button type="button" data-wing="${escapeAttr(st.id)}" class="wing-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-stone-700 border border-amber-200 hover:bg-amber-50 transition">${escapeHtml(st.name.replace(' Stage', ''))} (${st.total})</button>
-        `).join('')}
+        ${stageTotals.map(st => {
+          const label = st.id === 'primary' ? st.name : st.name.replace(' Stage', '');
+          return `<button type="button" data-wing="${escapeAttr(st.id)}" class="wing-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-stone-700 border border-amber-200 hover:bg-amber-50 transition">${escapeHtml(label)} (${st.total})</button>`;
+        }).join('')}
       `;
     }
 
     const tableBody = document.getElementById('cmsStudentTableBody');
     if (tableBody) {
-      const icons = ['fa-shapes', 'fa-book-open', 'fa-compass', 'fa-graduation-cap'];
+      const icons = ['fa-shapes', 'fa-child-reaching', 'fa-book-open', 'fa-compass', 'fa-graduation-cap'];
       tableBody.innerHTML = stageTotals.map((st, idx) => `
         <tr data-wing-row="${escapeAttr(st.id)}" class="bg-amber-50/60 font-bold text-brand-maroon">
           <td colspan="2" class="py-2.5 px-6"><i class="fa-solid ${icons[idx % icons.length]} mr-2 text-brand-saffron"></i> ${escapeHtml(st.name)} &mdash; ${escapeHtml(st.subtitle || '')}</td>
@@ -1373,6 +1383,12 @@ async function hydrateCMS() {
       if (grandEl) grandEl.textContent = String(grandTotal);
       initStudentWingTools();
     }
+  }
+
+  // Hydrate Student Council (Head Boy & Head Girl Spotlight) on students.html
+  const councilWrap = document.getElementById('cmsStudentCouncil');
+  if (councilWrap) {
+    renderStudentCouncil(councilWrap, data.studentCouncil);
   }
 
   // Hydrate Faculty Directory on staff.html
@@ -1585,6 +1601,72 @@ function renderFacultyCard(member, idx) {
         </div>
       </div>
     </div>`;
+}
+
+function renderPrefectCard(person, defaultRole, defaultPhoto) {
+  const photo = (person && person.photo) || defaultPhoto;
+  const role = (person && person.role) || defaultRole;
+  const name = (person && person.name) || role;
+  const sub = (person && person.classGrade) || 'Student Council Leadership · SVVK CBSE';
+  const quote = (person && person.quote) || '';
+  const showSeparateName = name.trim().toLowerCase() !== role.trim().toLowerCase();
+
+  return `
+    <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50 shadow-md flex flex-col">
+      <div class="relative aspect-[3/4] bg-white overflow-hidden">
+        <img src="${escapeAttr(photo)}" alt="${escapeAttr(name)}" class="w-full h-full object-cover object-top">
+        <span class="absolute top-2.5 left-2.5 bg-[#cc0000] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
+          ${escapeHtml(role)}
+        </span>
+      </div>
+      <div class="bg-gradient-maroon text-white px-3.5 py-3 text-center space-y-0.5 flex-1 flex flex-col justify-center">
+        <p class="text-sm font-extrabold tracking-wide leading-tight">${escapeHtml(showSeparateName ? name : role)}</p>
+        <p class="text-[11px] text-amber-200 font-medium leading-snug">${escapeHtml(sub)}</p>
+        ${quote ? `<p class="text-[10px] italic text-white/90 pt-1">“${escapeHtml(quote)}”</p>` : ''}
+      </div>
+    </div>`;
+}
+
+function renderStudentCouncil(wrap, councilData) {
+  const council = councilData || {};
+  const badge = council.badge || 'Student Leadership & Prefectorial Board';
+  const heading = council.heading || 'Empowering Confident Student Leaders';
+  const description = council.description || 'Guided by Swami Vivekananda’s timeless ideal of character and service, SVVK’s elected Student Council—led by our School Head Boy and Head Girl—coordinates daily morning assemblies, house competitions, ceremonial parades, and student mentorship across campus.';
+  const paradePhoto = council.paradePhoto || 'assets/images/campus/photo-12.jpg';
+  const paradeCaption = council.paradeCaption || 'Ceremonial School Parade & Marching Band';
+  const responsibilities = Array.isArray(council.responsibilities) && council.responsibilities.length
+    ? council.responsibilities
+    : [
+        'Morning Prayer & Pledge Assemblies',
+        'Marching Band & Parade Contingents',
+        'House Discipline & Campus Events'
+      ];
+
+  wrap.innerHTML = `
+    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+      ${renderPrefectCard(council.headBoy, 'School Head Boy', 'assets/images/head-boy.jpg')}
+      ${renderPrefectCard(council.headGirl, 'School Head Girl', 'assets/images/head-girl.jpg')}
+    </div>
+    <div class="lg:col-span-6 space-y-4">
+      <span class="inline-flex items-center gap-2 bg-red-50 text-[#cc0000] text-xs font-extrabold px-3.5 py-1 rounded-full border border-red-200">
+        <i class="fa-solid fa-award"></i> ${escapeHtml(badge)}
+      </span>
+      <h3 class="font-display text-3xl sm:text-4xl font-bold text-stone-900">${escapeHtml(heading)}</h3>
+      <p class="text-sm sm:text-base text-stone-600 font-body leading-relaxed">${escapeHtml(description)}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <div class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-stone-50">
+          <img src="${escapeAttr(paradePhoto)}" alt="${escapeAttr(paradeCaption)}" class="w-full h-36 object-cover object-center">
+          <p class="px-3 py-2 text-xs font-bold text-stone-800">${escapeHtml(paradeCaption)}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-brand-cream border border-amber-200 flex flex-col justify-center space-y-2">
+          <p class="text-xs font-extrabold text-[#cc0000] uppercase tracking-wider">Core Responsibilities</p>
+          <ul class="text-xs text-stone-700 space-y-1 font-medium">
+            ${responsibilities.map(item => `<li><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>${escapeHtml(item)}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function escapeHtml(str) {

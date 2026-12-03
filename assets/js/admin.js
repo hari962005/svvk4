@@ -2,7 +2,7 @@
  * SVVK Admin Panel - Edit Fields, Leadership, Student Strength, Faculty, Calendar/Fees, Enquiries & Photos
  */
 
-const CMS_STORAGE_KEY = 'svvk_cms_content_v1';
+const CMS_STORAGE_KEY = 'svvk_cms_content_v2';
 const ENQUIRIES_STORAGE_KEY = 'svvk_enquiries_v1';
 const TOKEN_KEY = 'svvk_admin_token';
 
@@ -171,6 +171,7 @@ function populateEditors() {
 
   renderLeadershipEditor();
   renderStudentsEditor();
+  renderStudentCouncilEditor();
   renderFacultyEditor();
   updateDocumentPreviews();
   renderBackgroundSlidesEditor();
@@ -427,6 +428,182 @@ function renderStudentsEditor() {
       refreshTotals();
     });
   });
+}
+
+// ================= STUDENT COUNCIL (HEAD BOY & HEAD GIRL) EDITOR =================
+function ensureStudentCouncil() {
+  if (!cmsData) cmsData = {};
+  if (!cmsData.studentCouncil || typeof cmsData.studentCouncil !== 'object') {
+    cmsData.studentCouncil = {};
+  }
+  const c = cmsData.studentCouncil;
+  c.badge = c.badge || 'Student Leadership & Prefectorial Board';
+  c.heading = c.heading || 'Empowering Confident Student Leaders';
+  c.description = c.description || 'Guided by Swami Vivekananda’s timeless ideal of character and service, SVVK’s elected Student Council—led by our School Head Boy and Head Girl—coordinates daily morning assemblies, house competitions, ceremonial parades, and student mentorship across campus.';
+  c.paradePhoto = c.paradePhoto || 'assets/images/campus/photo-12.jpg';
+  c.paradeCaption = c.paradeCaption || 'Ceremonial School Parade & Marching Band';
+  if (!Array.isArray(c.responsibilities)) {
+    c.responsibilities = [
+      'Morning Prayer & Pledge Assemblies',
+      'Marching Band & Parade Contingents',
+      'House Discipline & Campus Events'
+    ];
+  }
+  c.headBoy = Object.assign({
+    name: 'School Head Boy',
+    role: 'School Head Boy',
+    classGrade: 'Student Council Leadership · SVVK CBSE',
+    quote: '',
+    photo: 'assets/images/head-boy.jpg'
+  }, c.headBoy || {});
+  c.headGirl = Object.assign({
+    name: 'School Head Girl',
+    role: 'School Head Girl',
+    classGrade: 'Student Council Leadership · SVVK CBSE',
+    quote: '',
+    photo: 'assets/images/head-girl.jpg'
+  }, c.headGirl || {});
+  return c;
+}
+
+function renderStudentCouncilEditor() {
+  const wrap = document.getElementById('councilEditorList');
+  if (!wrap) return;
+  const council = ensureStudentCouncil();
+
+  const prefectCards = [
+    { key: 'headBoy', title: 'School Head Boy' },
+    { key: 'headGirl', title: 'School Head Girl' }
+  ].map(({ key, title }) => {
+    const p = council[key];
+    return `
+      <div class="p-5 rounded-2xl bg-brand-cream border border-amber-200 space-y-4">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-amber-200/80">
+          <div class="flex items-center gap-3">
+            <img src="${esc(p.photo)}" alt="${esc(p.name)}" class="w-16 h-20 rounded-xl object-cover object-top border-2 border-white shadow bg-white">
+            <div>
+              <h3 class="font-bold text-stone-900 text-base">${esc(title)}</h3>
+              <p class="text-xs text-brand-saffron font-semibold">${esc(p.name || title)}</p>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50 text-brand-maroon text-xs font-bold px-3.5 py-2 rounded-xl border border-amber-300 cursor-pointer">
+            <i class="fa-solid fa-image"></i> Change Photo
+            <input type="file" accept="image/*" class="hidden council-photo-input" data-person="${key}">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Student Name</label>
+            <input type="text" data-council-person="${key}" data-field="name" value="${esc(p.name)}" placeholder="e.g. Master Rohan K." class="council-person-input w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Role / Title</label>
+            <input type="text" data-council-person="${key}" data-field="role" value="${esc(p.role)}" placeholder="${esc(title)}" class="council-person-input w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-stone-700 mb-1">Class / Grade &amp; Subtitle</label>
+            <input type="text" data-council-person="${key}" data-field="classGrade" value="${esc(p.classGrade)}" placeholder="e.g. Grade 10 · SVVK CBSE" class="council-person-input w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-stone-700 mb-1">Motto / Quote (Optional)</label>
+            <input type="text" data-council-person="${key}" data-field="quote" value="${esc(p.quote || '')}" placeholder="Short student quote or pledge..." class="council-person-input w-full text-xs px-3 py-2 rounded-xl border border-stone-300 bg-white">
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  wrap.innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      ${prefectCards}
+    </div>
+    <div class="p-5 rounded-2xl bg-brand-cream border border-amber-200 space-y-4">
+      <h3 class="font-bold text-stone-900 text-sm"><i class="fa-solid fa-pen-to-square text-brand-maroon mr-1.5"></i> Council Spotlight Text &amp; Parade Card</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Section Badge</label>
+          <input type="text" data-council-root="badge" value="${esc(council.badge)}" class="council-root-input w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Section Heading</label>
+          <input type="text" data-council-root="heading" value="${esc(council.heading)}" class="council-root-input w-full text-sm px-3 py-2 rounded-xl border border-stone-300 bg-white">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-stone-700 mb-1">Overview Paragraph</label>
+          <textarea rows="3" data-council-root="description" class="council-root-input w-full text-xs px-3 py-2 rounded-xl border border-stone-300 bg-white">${esc(council.description)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Activity Card Caption</label>
+          <input type="text" data-council-root="paradeCaption" value="${esc(council.paradeCaption)}" class="council-root-input w-full text-xs px-3 py-2 rounded-xl border border-stone-300 bg-white">
+        </div>
+        <div class="flex items-end gap-3">
+          <img src="${esc(council.paradePhoto)}" alt="Activity Preview" class="w-16 h-11 rounded-lg object-cover border border-stone-300 bg-white shrink-0">
+          <label class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50 text-brand-maroon text-xs font-bold px-3.5 py-2 rounded-xl border border-amber-300 cursor-pointer">
+            <i class="fa-solid fa-image"></i> Change Activity Photo
+            <input type="file" accept="image/*" class="hidden council-parade-photo-input">
+          </label>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-stone-700 mb-1">Core Responsibilities (One item per line)</label>
+          <textarea rows="3" id="councilRespInput" class="w-full text-xs px-3 py-2 rounded-xl border border-stone-300 bg-white">${esc((council.responsibilities || []).join('\n'))}</textarea>
+        </div>
+      </div>
+    </div>
+  `;
+
+  wrap.querySelectorAll('.council-person-input').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const person = inp.getAttribute('data-council-person');
+      const field = inp.getAttribute('data-field');
+      cmsData.studentCouncil[person][field] = inp.value;
+    });
+  });
+
+  wrap.querySelectorAll('.council-root-input').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const field = inp.getAttribute('data-council-root');
+      cmsData.studentCouncil[field] = inp.value;
+    });
+  });
+
+  const respInput = wrap.querySelector('#councilRespInput');
+  if (respInput) {
+    respInput.addEventListener('input', () => {
+      cmsData.studentCouncil.responsibilities = respInput.value
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    });
+  }
+
+  wrap.querySelectorAll('.council-photo-input').forEach(input => {
+    input.addEventListener('change', async () => {
+      const file = input.files[0];
+      if (!file) return;
+      const person = input.getAttribute('data-person');
+      const savedPath = await uploadPhotoFile(file);
+      if (savedPath) {
+        cmsData.studentCouncil[person].photo = savedPath;
+        await saveCMSContent();
+        renderStudentCouncilEditor();
+      }
+    });
+  });
+
+  const paradeInput = wrap.querySelector('.council-parade-photo-input');
+  if (paradeInput) {
+    paradeInput.addEventListener('change', async () => {
+      const file = paradeInput.files[0];
+      if (!file) return;
+      const savedPath = await uploadPhotoFile(file);
+      if (savedPath) {
+        cmsData.studentCouncil.paradePhoto = savedPath;
+        await saveCMSContent();
+        renderStudentCouncilEditor();
+      }
+    });
+  }
 }
 
 // ================= FACULTY DIRECTORY EDITOR (ADD, EDIT, DELETE, REORDER) =================

@@ -1,6 +1,6 @@
 {
   "site": {
-    "schoolName": "Sri Vivekananda Vidya Kendra",
+    "schoolName": "Sri Vivekananda Vidya Kendra CBSE",
     "motto": "॥ विद्या ददाति विनयम् ॥",
     "affiliationNo": "830680",
     "schoolCode": "45776",
@@ -8,9 +8,9 @@
     "landline": "08027931778",
     "email": "svvkcbse@gmail.com",
     "principalEmail": "principal@vivekedu.org",
-    "address": "Affiliated to CBSE, New Delhi\nSri Rama Krishna Road, Sir M.V. Extension, Hoskote",
+    "address": "Affiliated to CBSE, New Delhi 830680\nSri Rama Krishna Road, Sir M.V. Extension, Hoskote",
     "mapShareUrl": "https://maps.app.goo.gl/kk7MsKMNNrvvaXso6",
-    "mapEmbedUrl": "https://maps.google.com/maps?q=Sri+Vivekananda+Vidya+Kendra,+Sri+Ramakrishna+Road,+Sir+M+Visvesvaraya+Extension,+Hoskote+562114&t=&z=16&ie=UTF8&iwloc=B&output=embed",
+    "mapEmbedUrl": "https://maps.google.com/maps?q=Sri+Vivekananda+Vidya+Kendra+CBSE,+Sri+Ramakrishna+Road,+Sir+M+Visvesvaraya+Extension,+Hoskote+562114&ll=13.0683,77.7916&t=m&z=15&ie=UTF8&iwloc=B&output=embed",
     "visitingHoursWeekdays": "Monday to Friday: 9:00 AM – 4:00 PM",
     "visitingHoursSaturday": "Saturday: 9:00 AM – 1:30 PM",
     "tickerText": "Admissions open for Bal Vatika to Class 10 · 100% CBSE Results for 7 Consecutive Years · Admission Enquiry: 8050209870 · Landline: 08027931778"
@@ -18,7 +18,7 @@
   "hero": {
     "eyebrow": "CBSE Affiliated · Affiliation No. 830680",
     "headline": "Learn with Purpose. Grow with Values.",
-    "subtitle": "Welcome to Sri Vivekananda Vidya Kendra, Hoskote. Inspired by the timeless teachings of Swami Vivekananda, we nurture academic excellence, ethical character, creative curiosity, and physical vitality from Bal Vatika to Class 10.",
+    "subtitle": "Welcome to Sri Vivekananda Vidya Kendra CBSE, Hoskote. Inspired by the timeless teachings of Swami Vivekananda, we nurture academic excellence, ethical character, creative curiosity, and physical vitality from Bal Vatika to Class 10.",
     "ctaPrimary": "Apply for Admissions 2027–28",
     "featuredImage": "assets/images/hero-students-circle.jpg"
   },
@@ -26,7 +26,7 @@
     "students": "572",
     "passRate": "100",
     "faculty": "36",
-    "founded": "1985"
+    "founded": "2014"
   },
   "leadership": [
     {
@@ -45,7 +45,7 @@
       "id": "treasurer",
       "badge": "Trust & Stewardship",
       "heading": "Message from the Treasurer",
-      "name": "Treasurer",
+      "name": "Satish ",
       "role": "Swamy Vivekananda Vidya Kendra Trust, Hoskote",
       "email": "",
       "photo": "assets/images/treasurer.jpg",
@@ -70,7 +70,7 @@
       "badge": "CBSE Academic Leadership",
       "heading": "From the Headmistress’s Desk",
       "name": "Tejigoudar Ashwini Marigoudar",
-      "role": "Principal (CBSE Wing) · M.Sc B.Ed · 14 Years Experience",
+      "role": "Principal  · M.Sc B.Ed · 14 Years Experience",
       "email": "principal@vivekedu.org",
       "photo": "assets/images/uploads/1796036866-principal.jpg",
       "message": "At Sri Vivekananda Vidya Kendra, we believe true education is the harmonious development of intellect, character, and compassion. Inspired by the timeless teachings of Swami Vivekananda and built upon the 43-year legacy established by our Founder Secretary Sri Nagaraj Gupta S., our dedicated faculty works each day to awaken the innate potential within every student from Bal Vatika to Class 10. With the steadfast support of our Management and Treasurer, and the active partnership of parents, we combine disciplined academic guidance—proudly reflected in seven consecutive years of 100% CBSE Class 10 board results—with moral values, co-curricular exploration, and personal care so that every child grows into a confident, principled, and responsible citizen.",
@@ -121,7 +121,7 @@
     {
       "id": "bg-1796110774906",
       "src": "assets/images/uploads/1796110774-Gemini_Generated_Image_ezz52kezz52kezz5.png",
-      "title": "Head Boy Leading the Ceremonial School Parade"
+      "title": "Ceremonial School Parade & Marching Band"
     },
     {
       "id": "bg-1796110333833",
@@ -134,19 +134,9 @@
       "title": "Mallakhamb & Acrobatic Pyramid Display"
     },
     {
-      "id": "bg-1796110481375",
-      "src": "assets/images/uploads/1796110481-Gemini_Generated_Image_uy1526uy1526uy15.png",
-      "title": "Computer Science Lab & Smart Instruction"
-    },
-    {
       "id": "bg-classroom",
       "src": "assets/images/campus/photo-05.jpg",
       "title": "Interactive Classroom Learning Session"
-    },
-    {
-      "id": "bg-patriotic",
-      "src": "assets/images/campus/photo-03.jpg",
-      "title": "Patriotic Stage Tableau & Bharata Mata Tribute"
     },
     {
       "id": "bg-school-bus",
@@ -156,12 +146,12 @@
   ],
   "galleryPhotos": [
     {
-      "id": "gal-head-boy-parade",
+      "id": "gal-ceremonial-parade",
       "src": "assets/images/campus/photo-12.jpg",
-      "title": "Head Boy Leading the Ceremonial School Parade",
-      "description": "The School Head Boy holding the tricolour ceremonial baton at the head of the school marching band contingent.",
+      "title": "Ceremonial School Parade & Marching Band",
+      "description": "Students marching in disciplined formation with the ceremonial baton at the head of the school marching band contingent.",
       "category": "patriotic",
-      "tag": "Parade & Leadership"
+      "tag": "Parade & Band"
     },
     {
       "id": "gal-mallakhamb",
@@ -226,14 +216,6 @@
       "description": "Trust management, teachers, and students celebrating Kannada Rajyotsava under the Pathi Kala Mantapa courtyard.",
       "category": "civic",
       "tag": "Cultural Heritage"
-    },
-    {
-      "id": "gal-vivek-utsav",
-      "src": "assets/images/campus/photo-08.jpg",
-      "title": "Vivek Utsav Annual Day Faculty & Management",
-      "description": "Teachers and trustees lighting the ceremonial lamp on stage for the annual Vivek Utsav celebration.",
-      "category": "civic",
-      "tag": "Vivek Utsav"
     },
     {
       "id": "gal-morning-prayer-hall",
@@ -418,11 +400,37 @@
       "notes": "Annual tuition and school fee schedule from Bal Vatika to Class 10."
     }
   },
+  "studentCouncil": {
+    "badge": "Student Leadership & Prefectorial Board",
+    "heading": "Empowering Confident Student Leaders",
+    "description": "Guided by Swami Vivekananda’s timeless ideal of character and service, SVVK’s elected Student Council—led by our School Head Boy and Head Girl—coordinates daily morning assemblies, house competitions, ceremonial parades, and student mentorship across campus.",
+    "paradePhoto": "assets/images/campus/photo-12.jpg",
+    "paradeCaption": "Ceremonial School Parade & Marching Band",
+    "responsibilities": [
+      "Morning Prayer & Pledge Assemblies",
+      "Marching Band & Parade Contingents",
+      "House Discipline & Campus Events"
+    ],
+    "headBoy": {
+      "name": "School Head Boy",
+      "role": "School Head Boy",
+      "classGrade": "Student Council Leadership · SVVK CBSE",
+      "quote": "",
+      "photo": "assets/images/uploads/1796301297-Gemini_Generated_Image_x1394sx1394sx139.png"
+    },
+    "headGirl": {
+      "name": "School Head Girl",
+      "role": "School Head Girl",
+      "classGrade": "Student Council Leadership · SVVK CBSE",
+      "quote": "",
+      "photo": "assets/images/uploads/1796301303-Gemini_Generated_Image_gwuj81gwuj81gwuj.png"
+    }
+  },
   "studentStrength": [
     {
       "id": "foundational",
       "name": "Foundational Stage",
-      "subtitle": "3 Years Balavatika (Pre School) + Grade 1 & 2",
+      "subtitle": "3 Years Balavatika (Pre School)",
       "classes": [
         {
           "className": "Bal Vatika 1 (Pre-KG)",
@@ -448,7 +456,14 @@
           "className": "Bal Vatika 3 (UKG)",
           "section": "Section B",
           "count": 27
-        },
+        }
+      ]
+    },
+    {
+      "id": "primary",
+      "name": "Primary Stage",
+      "subtitle": "Grade 1 & Grade 2",
+      "classes": [
         {
           "className": "Grade 1",
           "section": "Section A",
